@@ -16,7 +16,7 @@ export default function HomeHero({ onStartFocus, onStartWalk, onViewRecords }: P
     const today = getTodayRecords()
     setStats({
       streak: getStreakDays(),
-      todayFocus: today.filter((r) => r.type === 'focus' && r.completed).length,
+      todayFocus: Math.min(today.filter((r) => r.type === 'focus' && r.completed).length, 3),
       todayWalk: today.some((r) => r.type === 'walk' && r.completed),
     })
   }, [])
@@ -25,7 +25,7 @@ export default function HomeHero({ onStartFocus, onStartWalk, onViewRecords }: P
   const greeting = hour < 12 ? '早上好' : hour < 18 ? '下午好' : '晚上好'
   const timeHint = hour >= 6 && hour < 10 ? '上午是散步好时机 ☀️' : hour >= 17 && hour < 20 ? '傍晚是散步好时机 🌅' : hour >= 10 && hour < 17 ? '窗前聚焦练习时间到 👁️' : '注意眼睛休息 🌙'
 
-  const todayDone = stats.todayFocus >= 2 && stats.todayWalk
+  const todayDone = stats.todayFocus >= 3 && stats.todayWalk
   const todayPartial = stats.todayFocus > 0 || stats.todayWalk
 
   return (
@@ -48,7 +48,7 @@ export default function HomeHero({ onStartFocus, onStartWalk, onViewRecords }: P
 
         {/* Today status */}
         <div className="mt-4 mb-6 grid grid-cols-2 gap-2">
-          <StatusCard icon="👁️" label="聚焦练习" done={stats.todayFocus} target={2} unit="次" />
+          <StatusCard icon="👁️" label="聚焦练习" done={stats.todayFocus} target={3} unit="次" />
           <StatusCard icon="🚶" label="户外散步" done={stats.todayWalk ? 1 : 0} target={1} unit="次" />
         </div>
 
@@ -67,7 +67,7 @@ export default function HomeHero({ onStartFocus, onStartWalk, onViewRecords }: P
             <span className="text-xl">👁️</span>
             <div className="text-left">
               <div className="text-base">三距离聚焦练习</div>
-              <div className="text-sky-200/70 text-xs">远→中→近，10–15分钟</div>
+              <div className="text-sky-200/70 text-xs">15轮·每轮55秒，约14分钟</div>
             </div>
           </button>
 

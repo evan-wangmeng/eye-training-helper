@@ -9,7 +9,7 @@ export const defaultSettings: AppSettings = {
   voiceRate: 0.9,
   aiApiKey: '',
   aiModel: 'deepseek-chat',
-  totalRounds: 6,
+  totalRounds: 15,
 }
 
 export function getRecords(): TrainingRecord[] {

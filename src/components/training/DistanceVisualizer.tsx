@@ -10,9 +10,9 @@ interface Props {
 
 const config = {
   idle:     { label: '准备好了吗？', sub: '点击开始练习', color: '#6366f1', dotSize: 40, depth: 0.5 },
-  far:      { label: '看远处',       sub: '20米外建筑、树梢、招牌', color: '#0ea5e9', dotSize: 12, depth: 0.05 },
-  mid:      { label: '看中距',       sub: '电脑距离 约60–80cm', color: '#8b5cf6', dotSize: 28, depth: 0.4 },
-  near:     { label: '看近处',       sub: '书本距离 约35–45cm', color: '#f59e0b', dotSize: 44, depth: 0.85 },
+  far:      { label: '看远处',       sub: '窗外20米以上建筑、树木、招牌', color: '#0ea5e9', dotSize: 12, depth: 0.05 },
+  mid:      { label: '看中距',       sub: '前方3–5米文字或物体', color: '#8b5cf6', dotSize: 28, depth: 0.4 },
+  near:     { label: '看近处',       sub: '书本或手机 约40–60cm', color: '#f59e0b', dotSize: 44, depth: 0.85 },
   rest:     { label: '闭眼休息',     sub: '主动眨眼5次，深呼吸', color: '#10b981', dotSize: 36, depth: 0.5 },
   complete: { label: '本轮完成！',   sub: '眼睛好好休息一下', color: '#10b981', dotSize: 36, depth: 0.5 },
 }
@@ -139,8 +139,8 @@ export default function DistanceVisualizer({ phase, timeRemaining, totalTime }: 
 function DistanceRail({ phase }: { phase: TrainingPhase }) {
   const items = [
     { id: 'far',  label: '远', sub: '20m+', active: phase === 'far' },
-    { id: 'mid',  label: '中', sub: '60cm', active: phase === 'mid' },
-    { id: 'near', label: '近', sub: '40cm', active: phase === 'near' },
+    { id: 'mid',  label: '中', sub: '3–5m', active: phase === 'mid' },
+    { id: 'near', label: '近', sub: '60cm', active: phase === 'near' },
     { id: 'rest', label: '休', sub: '闭眼', active: phase === 'rest' },
   ]
   const colors: Record<string, string> = { far: '#0ea5e9', mid: '#8b5cf6', near: '#f59e0b', rest: '#10b981' }

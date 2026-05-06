@@ -3,7 +3,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { TrainingPhase } from '@/types'
 import { saveRecord } from '@/lib/storage'
 
-const ROUND_CONFIG = { far: 30, mid: 30, near: 25, rest: 10 }
+const ROUND_CONFIG = { far: 15, mid: 15, near: 15, rest: 10 }
 const PHASE_ORDER: TrainingPhase[] = ['far', 'mid', 'near', 'rest']
 
 interface State {

@@ -30,14 +30,14 @@ export default function SettingsPanel({ onClose, onChange }: Props) {
         <div>
           <div className="flex justify-between text-sm mb-2"><span className="text-gray-400">每次练习轮数</span><span className="text-sky-400 font-mono">{s.totalRounds} 轮</span></div>
           <div className="flex gap-2">
-            {[6,7,8].map((n) => (
+            {[13,14,15].map((n) => (
               <button key={n} onClick={() => upd({ totalRounds: n })}
                 className={`flex-1 py-2.5 rounded-xl text-sm font-medium transition-all ${s.totalRounds === n ? 'bg-sky-600 text-white' : 'bg-white/5 text-gray-400 hover:text-white border border-white/10'}`}>
                 {n}轮
               </button>
             ))}
           </div>
-          <p className="text-gray-600 text-xs mt-1">医生建议 6–8 轮，不要过量</p>
+          <p className="text-gray-600 text-xs mt-1">医生建议 15 轮，约13–14分钟</p>
         </div>
 
         {/* Voice */}
